@@ -12,9 +12,9 @@ from flask_login import UserMixin, login_user, LoginManager, login_required, cur
 from werkzeug.security import check_password_hash
 from forms import Form, LoginForm, RegisterForm, CommentForm
 import os
-from dotenv import load_dotenv
-
-load_dotenv()
+# from dotenv import load_dotenv
+#
+# load_dotenv()
 
 mail = os.environ.get("mail")
 password = os.environ.get("password")
