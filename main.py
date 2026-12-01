@@ -5,6 +5,7 @@ import werkzeug
 from flask import Flask, render_template, request, redirect, url_for, flash, abort
 from flask_ckeditor import CKEditor
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import Integer, String, Text, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from flask_bootstrap import Bootstrap5
 import smtplib
