@@ -3,30 +3,29 @@ from datetime import datetime
 from functools import wraps
 import werkzeug
 from flask import Flask, render_template, request, redirect, url_for, flash, abort
-from flask_ckeditor import CKEditor, CKEditorField
+from flask_ckeditor import CKEditor
 from flask_sqlalchemy import SQLAlchemy
-from flask_wtf import FlaskForm
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from flask_bootstrap import Bootstrap5
-from sqlalchemy import Integer, String, ForeignKey, Text
-import requests
 import smtplib
 from flask_login import UserMixin, login_user, LoginManager, login_required, current_user, logout_user
 from werkzeug.security import check_password_hash
-from wtforms.fields.simple import StringField,SubmitField
-from wtforms.validators import DataRequired
 from forms import Form, LoginForm, RegisterForm, CommentForm
+import os
+from dotenv import load_dotenv
 
-mail = "testuserbob28@gmail.com"
-password = "senx stbb ryos vjnd"
+load_dotenv()
+
+mail = os.environ.get("mail")
+password = os.environ.get("password")
 
 
 API_URL = "https://api.npoint.io/9f6792b036a57c233116"
 app = Flask(__name__)
 
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///blog.db"
-app.config['SECRET_KEY'] = 'hi'
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("SQLALCHEMY_DATABASE_URI")
+app.config['SECRET_KEY'] = os.environ.get('FLASK_KEY')
 Bootstrap5(app)
 
 db = SQLAlchemy(app)
@@ -245,5 +244,5 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
 
